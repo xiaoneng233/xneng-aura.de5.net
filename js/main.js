@@ -2,7 +2,21 @@
   const htmlEl = document.documentElement;
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   let widgetSwitchTimer = null;
-  let ignoreNextPopstate = false;
+
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    const attrTheme = htmlEl.getAttribute("data-theme");
+    if (attrTheme === "dark" || attrTheme === "light") return attrTheme;
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+    } catch (e) {}
+    return "light";
+  }
 
   function setWidgetThemeSmooth(widgetEl, targetWidgetTheme, delayMs) {
     if (!widgetEl) return;
@@ -35,6 +49,8 @@
 
   function syncThemeUI(theme, themeToggle, options) {
     const opts = options || {};
+    htmlEl.setAttribute("data-theme", theme);
+
     if (themeToggle) {
       themeToggle.textContent = theme === "dark" ? "浅色模式" : "深色模式";
     }
@@ -45,39 +61,35 @@
     const discordWidget = document.getElementById("discordWidget");
     if (discordWidget) {
       if (theme === "dark") {
-        // 深色模式下先保持/切到浅色，再平滑过渡成深色
         setWidgetThemeSmooth(discordWidget, "light", 0);
         setWidgetThemeSmooth(discordWidget, "dark", opts.immediateDark ? 60 : 260);
       } else {
-        // 浅色模式直接变回浅色
         setWidgetThemeSmooth(discordWidget, "light", opts.softLight ? 120 : 0);
       }
     }
   }
 
-  function initSiteChrome() {
+  function initSiteChrome(options) {
     const themeToggle = document.getElementById("themeToggle");
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
     const socialGroup = document.getElementById("socialGroup");
 
-    function applyTheme(theme, options) {
-      htmlEl.setAttribute("data-theme", theme);
-      try {
-        localStorage.setItem("theme", theme);
-      } catch (e) {}
-      syncThemeUI(theme, themeToggle, options);
-    }
-
-    const currentTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    syncThemeUI(currentTheme, themeToggle, { immediateDark: true });
+    const activeTheme = getSavedTheme();
+    try {
+      localStorage.setItem("theme", activeTheme);
+    } catch (e) {}
+    syncThemeUI(activeTheme, themeToggle, options);
 
     if (themeToggle && !themeToggle.dataset.bound) {
       themeToggle.dataset.bound = "true";
       themeToggle.addEventListener("click", () => {
-        const active = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-        const nextTheme = active === "dark" ? "light" : "dark";
-        applyTheme(nextTheme, { softLight: nextTheme === "light" });
+        const current = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const nextTheme = current === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("theme", nextTheme);
+        } catch (e) {}
+        syncThemeUI(nextTheme, themeToggle, { softLight: nextTheme === "light" });
       });
     }
 
@@ -101,44 +113,19 @@
       });
     }
 
-    return { closeMenu, themeToggle, applyTheme };
+    return { closeMenu, themeToggle };
   }
 
-  let chromeState = initSiteChrome();
-
-  // 压入一个当前页历史记录，便于点击“返回”时留在当前页并切回浅色
-  try {
-    if (window.history && window.history.state !== "stay-here-light") {
-      window.history.pushState("stay-here-light", "", window.location.href);
-    }
-  } catch (e) {}
-
-  window.addEventListener("popstate", () => {
-    if (ignoreNextPopstate) {
-      ignoreNextPopstate = false;
-      return;
-    }
-    try {
-      ignoreNextPopstate = true;
-      window.history.pushState("stay-here-light", "", window.location.href);
-    } catch (e) {}
-
-    // 不离开当前页面，直接在本页面变成浅色
-    document.body.classList.remove("page-leaving");
-    chromeState = initSiteChrome();
-    chromeState.applyTheme("light", { softLight: false });
-  });
+  let chromeState = initSiteChrome({ immediateDark: true });
 
   window.addEventListener("DOMContentLoaded", () => {
-    chromeState = initSiteChrome();
+    chromeState = initSiteChrome({ immediateDark: true });
   });
 
   window.addEventListener("pageshow", () => {
     document.body.classList.remove("page-leaving");
-    chromeState = initSiteChrome();
+    chromeState = initSiteChrome({ immediateDark: true });
     chromeState.closeMenu();
-    const latestTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    syncThemeUI(latestTheme, chromeState.themeToggle, { immediateDark: true });
   });
 
   const prefetchedUrls = new Set();
