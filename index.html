@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你的名字 — 个人主页</title>
+  <meta name="description" content="你的名字的个人主页，欢迎通过 Bilibili、YouTube 或 Discord 联系我。" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">你的名字</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#about">关于我</a>
+        <a href="#projects">作品与日常</a>
+        <a
+          class="social-btn bili"
+          href="https://space.bilibili.com/你的UID"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Bilibili
+        </a>
+        <a
+          class="social-btn yt"
+          href="https://www.youtube.com/@你的频道"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube
+        </a>
+        <a
+          class="social-btn dc"
+          href="https://discord.gg/你的邀请码"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Discord Server
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
+          深色模式
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开或收起菜单" aria-expanded="false">
+          菜单
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">PERSONAL HOMEPAGE</p>
+          <h1>你好，我是 <span>你的名字</span></h1>
+          <p class="lead">
+            这里记录我的创作、折腾与日常分享。喜欢做有趣的小工具、写代码、剪辑视频，也喜欢在社区里和大家交流。
+          </p>
+          <div class="cta-row">
+            <a
+              class="primary-btn"
+              href="https://discord.gg/你的邀请码"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              加入 Discord Server
+            </a>
+            <a class="secondary-btn" href="#projects">看看我在做什么</a>
+          </div>
+        </div>
+
+        <aside class="quick-card" aria-label="快速跳转卡片">
+          <h2>找到我</h2>
+          <p class="card-desc">点击下方按钮直接前往对应平台主页：</p>
+          <div class="quick-links">
+            <a href="https://space.bilibili.com/你的UID" target="_blank" rel="noopener noreferrer">
+              <span>Bilibili</span>
+              <small>视频动态与长片投稿 →</small>
+            </a>
+            <a href="https://www.youtube.com/@你的频道" target="_blank" rel="noopener noreferrer">
+              <span>YouTube</span>
+              <small>频道合集与日常记录 →</small>
+            </a>
+            <a href="https://discord.gg/你的邀请码" target="_blank" rel="noopener noreferrer">
+              <span>Discord Server</span>
+              <small>聊天、语音与交流社区 →</small>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>关于我</h2>
+        <p class="section-intro">
+          保持好奇心，把零散的想法变成看得见、玩得起来的作品。欢迎随时通过上方社交按钮找到我。
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2>作品与日常</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>独立开发与小工具</h3>
+            <p>动手做游戏、实用脚本与网页小项目，享受从零搭出原型到打磨细节的过程。</p>
+          </article>
+          <article class="card">
+            <h3>音视频与剪辑折腾</h3>
+            <p>记录创作过程、教程分享与趣味剪辑，主要发布在 Bilibili 与 YouTube。</p>
+          </article>
+          <article class="card">
+            <h3>社区与闲聊空间</h3>
+            <p>Discord Server 是平时交流想法、分享灵感和一起玩耍的基地，欢迎加入。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> 你的名字. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://space.bilibili.com/你的UID" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://www.youtube.com/@你的频道" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://discord.gg/你的邀请码" target="_blank" rel="noopener noreferrer">Discord Server</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
