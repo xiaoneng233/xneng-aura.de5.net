@@ -1,113 +1,106 @@
 (function () {
   const translations = {
     zh: {
-      pageTitle: "学神小能 | Xiaoneng233 / DANenG",
+      pageTitle: "学神小能 | Xiaoneng233 — 个人主页",
       brand: "学神小能",
       navAbout: "关于我",
-      navProjects: "探索与日常",
+      navProjects: "作品与日常",
+      langBtn: "EN",
       menuBtn: "菜单",
-      themeToDark: "深色模式",
-      themeToLight: "浅色模式",
-      langToggleBtn: "EN",
-      eyebrow: "PERSONAL HOMEPAGE · XIAONENG233 / DANENG",
-      heroGreeting: "你好，我是",
-      heroName: "学神小能",
-      akaLine: "英文名：Xiaoneng233 / DANenG",
-      heroLead: "欢迎来到我的个人空间。这里汇总了我的视频频道、开源代码仓库与交流社区，欢迎随时点击按钮找到我。",
+      darkMode: "深色模式",
+      lightMode: "浅色模式",
+      eyebrow: "PERSONAL HOMEPAGE",
+      heroTitle: "你好，我是 <span>学神小能</span>",
+      heroAlias: "英文名：Xiaoneng233 / DANenG",
+      heroLead: "这里记录我的创作、折腾与日常分享。喜欢做有趣的小工具、写代码、剪辑视频，也喜欢在社区里和大家交流。",
       ctaDiscord: "加入 Discord Server",
-      ctaGithub: "访问 GitHub 主页",
-      quickTitle: "找到我",
-      quickDesc: "点击下方卡片直达各个平台主页：",
-      biliSub: "视频动态、日常折腾与投稿 →",
-      ytSub: "@xiaoneng233 频道与合集 →",
-      dcSub: "加入服务器一起聊天与交流 →",
-      ghSub: "开源项目、代码仓库与网站源码 →",
+      ctaExplore: "看看我在做什么",
+      findMeTitle: "找到我",
+      findMeDesc: "点击下方按钮直接前往对应平台主页：",
+      biliDesc: "视频动态与长片投稿 →",
+      ytDesc: "频道合集与日常记录 →",
+      dcDesc: "聊天、语音与交流社区 →",
+      ghDesc: "开源仓库与代码项目 →",
       aboutTitle: "关于我",
-      aboutIntro: "我是学神小能（Xiaoneng233 / DANenG），喜欢折腾编程开发、游戏制作、音视频创作与各种有趣的技术小项目。保持好奇，持续创造。",
-      projectsTitle: "探索与日常",
-      card1Title: "代码与独立项目",
-      card1Desc: "在 GitHub 分享个人项目、实用工具、网页与游戏开发相关代码。",
-      card2Title: "视频创作与记录",
-      card2Desc: "在 Bilibili 与 YouTube 发布视频内容，记录创作过程与灵感分享。",
-      card3Title: "社区与即时交流",
-      card3Desc: "欢迎加入我的 Discord Server，和大家一起讨论想法、联机与闲聊。",
+      aboutIntro: "我是学神小能（Xiaoneng233 / DANenG）。保持好奇心，把零散的想法变成看得见、玩得起来的作品。欢迎随时通过上方社交按钮找到我。",
+      projectsTitle: "作品与日常",
+      card1Title: "独立开发与小工具",
+      card1Desc: "动手做游戏、实用脚本与网页小项目，享受从零搭出原型到打磨细节的过程。",
+      card2Title: "音视频与剪辑折腾",
+      card2Desc: "记录创作过程、教程分享与趣味剪辑，主要发布在 Bilibili 与 YouTube。",
+      card3Title: "社区与开源交流",
+      card3Desc: "在 Discord Server 一起聊天开黑，也会把有意思的代码项目放在 GitHub 上分享。",
       footerName: "学神小能 (Xiaoneng233 / DANenG)"
     },
     en: {
-      pageTitle: "Xiaoneng233 / DANenG — Personal Homepage",
+      pageTitle: "Xiaoneng233 (DANenG) | 学神小能 — Personal Homepage",
       brand: "Xiaoneng233",
       navAbout: "About",
-      navProjects: "Highlights",
+      navProjects: "Projects & Life",
+      langBtn: "中文",
       menuBtn: "Menu",
-      themeToDark: "Dark",
-      themeToLight: "Light",
-      langToggleBtn: "中文",
-      eyebrow: "PERSONAL HOMEPAGE · 学神小能",
-      heroGreeting: "Hi, I'm ",
-      heroName: "Xiaoneng233",
-      akaLine: "Also known as DANenG · 学神小能",
-      heroLead: "Welcome to my personal corner on the web. Explore my video channels, GitHub repositories, and Discord community using the links above.",
+      darkMode: "Dark",
+      lightMode: "Light",
+      eyebrow: "PERSONAL HOMEPAGE",
+      heroTitle: "Hi, I'm <span>Xiaoneng233</span>",
+      heroAlias: "Also known as DANenG · 学神小能",
+      heroLead: "Welcome to my corner on the web. I enjoy building fun tools, coding, editing videos, and hanging out with the community.",
       ctaDiscord: "Join Discord Server",
-      ctaGithub: "Visit GitHub",
-      quickTitle: "Find Me Online",
-      quickDesc: "Jump directly to my official profiles and community:",
-      biliSub: "Videos, updates & creative logs →",
-      ytSub: "@xiaoneng233 channel & playlists →",
-      dcSub: "Chat, hang out & connect on Discord →",
-      ghSub: "Open-source repos, tools & site code →",
+      ctaExplore: "Explore My Work",
+      findMeTitle: "Find Me Online",
+      findMeDesc: "Click any platform below to visit my profile or community:",
+      biliDesc: "Videos & updates on Bilibili →",
+      ytDesc: "Channel uploads & playlists →",
+      dcDesc: "Chat, voice & community hub →",
+      ghDesc: "Open-source repos & code →",
       aboutTitle: "About Me",
-      aboutIntro: "I'm Xiaoneng233 (DANenG / 学神小能). I enjoy coding, game development, audio/video creation, and building fun side projects. Always curious, always creating.",
-      projectsTitle: "What I Do",
-      card1Title: "Code & Side Projects",
-      card1Desc: "Sharing personal projects, utilities, web pages, and game dev experiments on GitHub.",
-      card2Title: "Video & Content Creation",
-      card2Desc: "Posting creative videos, showcases, and behind-the-scenes logs on Bilibili and YouTube.",
-      card3Title: "Community & Chat",
-      card3Desc: "Hop into my Discord Server to share ideas, play together, and hang out.",
+      aboutIntro: "I'm Xiaoneng233 (DANenG / 学神小能). Driven by curiosity, I love turning scattered ideas into playable, tangible projects. Feel free to connect via any of the links above.",
+      projectsTitle: "Projects & Daily Stuff",
+      card1Title: "Indie Dev & Utilities",
+      card1Desc: "Building games, handy scripts, and web experiments from scratch to polished prototypes.",
+      card2Title: "Audio, Video & Editing",
+      card2Desc: "Sharing creative workflows, tutorials, and edits across Bilibili and YouTube.",
+      card3Title: "Community & Open Source",
+      card3Desc: "Hanging out on my Discord Server and sharing code projects on GitHub.",
       footerName: "Xiaoneng233 / DANenG (学神小能)"
     }
   };
 
-  const htmlEl = document.documentElement;
   const yearEl = document.getElementById("year");
-  const themeToggle = document.getElementById("themeToggle");
-  const langToggle = document.getElementById("langToggle");
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  let currentLang = localStorage.getItem("lang");
-  if (currentLang !== "zh" && currentLang !== "en") {
-    currentLang = navigator.language && navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
-  }
+  const htmlEl = document.documentElement;
+  const themeToggle = document.getElementById("themeToggle");
+  const langToggle = document.getElementById("langToggle");
 
+  let currentLang = localStorage.getItem("lang") === "en" ? "en" : "zh";
   let currentTheme = localStorage.getItem("theme");
+
   if (currentTheme !== "dark" && currentTheme !== "light") {
     currentTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  function updateThemeButton() {
+  function updateThemeButtonText() {
     if (!themeToggle) return;
     const dict = translations[currentLang];
-    themeToggle.textContent = currentTheme === "dark" ? dict.themeToLight : dict.themeToDark;
+    themeToggle.textContent = currentTheme === "dark" ? dict.lightMode : dict.darkMode;
   }
 
   function applyTheme(theme) {
     currentTheme = theme;
     htmlEl.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
-    updateThemeButton();
+    updateThemeButtonText();
   }
 
-  function applyLang(lang) {
+  function applyLanguage(lang) {
     currentLang = lang;
-    const dict = translations[lang];
-    htmlEl.setAttribute("data-lang", lang);
-    htmlEl.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
     localStorage.setItem("lang", lang);
+    htmlEl.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+
+    const dict = translations[lang];
     document.title = dict.pageTitle;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -117,26 +110,37 @@
       }
     });
 
-    if (langToggle) {
-      langToggle.textContent = dict.langToggleBtn;
-    }
-    updateThemeButton();
-  }
-
-  applyLang(currentLang);
-  applyTheme(currentTheme);
-
-  if (langToggle) {
-    langToggle.addEventListener("click", () => {
-      applyLang(currentLang === "zh" ? "en" : "zh");
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (key && dict[key] !== undefined) {
+        el.innerHTML = dict[key];
+      }
     });
+
+    if (langToggle) {
+      langToggle.textContent = dict.langBtn;
+    }
+
+    updateThemeButtonText();
   }
+
+  applyTheme(currentTheme);
+  applyLanguage(currentLang);
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       applyTheme(currentTheme === "dark" ? "light" : "dark");
     });
   }
+
+  if (langToggle) {
+    langToggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "zh" ? "en" : "zh");
+    });
+  }
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
 
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
