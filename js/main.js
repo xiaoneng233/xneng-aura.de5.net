@@ -83,39 +83,6 @@
     syncThemeUI(latestTheme, chromeState.themeToggle);
   });
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (!link) return;
-
-    const href = link.getAttribute("href");
-    if (
-      !href ||
-      href.startsWith("#") ||
-      href.startsWith("http") ||
-      href.startsWith("mailto:") ||
-      href.startsWith("tel:") ||
-      link.target === "_blank" ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) {
-      return;
-    }
-
-    const url = new URL(link.href, window.location.href);
-    if (url.origin !== window.location.origin) return;
-
-    event.preventDefault();
-    chromeState.closeMenu();
-    document.body.classList.add("page-leaving");
-    setTimeout(() => {
-      window.location.href = link.href;
-    }, 90);
-  });
-})();
-
-// 鼠标悬停或触控开始时预取同源站内页面，加快点击后的加载速度
   const prefetchedUrls = new Set();
 
   function prefetchSameOriginLink(link) {
@@ -154,3 +121,35 @@
     const link = event.target.closest("a");
     if (link) prefetchSameOriginLink(link);
   }, { passive: true });
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link) return;
+
+    const href = link.getAttribute("href");
+    if (
+      !href ||
+      href.startsWith("#") ||
+      href.startsWith("http") ||
+      href.startsWith("mailto:") ||
+      href.startsWith("tel:") ||
+      link.target === "_blank" ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+
+    event.preventDefault();
+    chromeState.closeMenu();
+    document.body.classList.add("page-leaving");
+    setTimeout(() => {
+      window.location.href = link.href;
+    }, 75);
+  });
+})();
