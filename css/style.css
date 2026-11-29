@@ -639,8 +639,8 @@ h1 span {
 
 .community-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: 28px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
   align-items: start;
 }
 
@@ -664,6 +664,7 @@ h1 span {
 .discord-panel {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
 .discord-widget-box {
@@ -674,12 +675,38 @@ h1 span {
 
 .discord-widget-box iframe {
   width: 100%;
-  max-width: 350px;
-  height: 500px;
-  border-radius: 18px;
+  max-width: 420px;
+  height: 580px;
+  border-radius: 20px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   background-color: var(--surface);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.24s ease, transform 0.24s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.discord-widget-box.is-switching iframe {
+  opacity: 0.35;
+  transform: scale(0.99);
+}
+
+@media (max-width: 980px) {
+  .community-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .discord-widget-box iframe {
+    max-width: 460px;
+    height: 540px;
+  }
+}
+
+@media (max-width: 560px) {
+  .discord-widget-box iframe {
+    max-width: 100%;
+    height: 500px;
+  }
 }
 
 /* 页脚 */
