@@ -6,10 +6,14 @@
 
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
 
-  function syncThemeButton(theme) {
+  function syncThemeUI(theme) {
     if (themeToggle) {
       themeToggle.textContent = theme === "dark" ? "浅色模式" : "深色模式";
+    }
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
     }
   }
 
@@ -18,11 +22,11 @@
     try {
       localStorage.setItem("theme", theme);
     } catch (e) {}
-    syncThemeButton(theme);
+    syncThemeUI(theme);
   }
 
   const currentTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  syncThemeButton(currentTheme);
+  syncThemeUI(currentTheme);
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
@@ -34,6 +38,13 @@
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
+  function closeMenu() {
+    if (navLinks && menuToggle) {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  }
+
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
@@ -41,17 +52,15 @@
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMenu);
     });
   }
 
   window.addEventListener("pageshow", () => {
     document.body.classList.remove("page-leaving");
+    closeMenu();
     const latestTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    syncThemeButton(latestTheme);
+    syncThemeUI(latestTheme);
   });
 
   document.addEventListener("click", (event) => {
@@ -78,9 +87,10 @@
     if (url.origin !== window.location.origin) return;
 
     event.preventDefault();
+    closeMenu();
     document.body.classList.add("page-leaving");
     setTimeout(() => {
       window.location.href = link.href;
-    }, 150);
+    }, 90);
   });
 })();

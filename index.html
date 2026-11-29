@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf7f2" />
   <title>学神小能 — 个人主页</title>
   <meta name="description" content="学神小能的个人主页，欢迎通过 Bilibili、YouTube、Discord 或 GitHub 找到我。" />
   <link rel="icon" href="./assets/avatar.png" type="image/png" />
@@ -13,12 +14,16 @@
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
+        }
       } catch (e) {}
     })();
   </script>
   <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body>
+<body class="page-enter">
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand">
