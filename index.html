@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-lang="zh">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>学神小能 | Xiaoneng233 / DANenG</title>
-  <meta name="description" content="学神小能 (Xiaoneng233 / DANenG) 的个人主页 — Bilibili、YouTube、Discord Server 与 GitHub。" />
+  <title>学神小能 | Xiaoneng233 — 个人主页</title>
+  <meta name="description" content="学神小能 (Xiaoneng233 / DANenG) 的个人主页，欢迎通过 Bilibili、YouTube、Discord 或 GitHub 找到我。" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
@@ -12,10 +12,9 @@
     <div class="container nav-inner">
       <a href="#top" class="brand" data-i18n="brand">学神小能</a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
         <a href="#about" data-i18n="navAbout">关于我</a>
-        <a href="#projects" data-i18n="navProjects">探索与日常</a>
-
+        <a href="#projects" data-i18n="navProjects">作品与日常</a>
         <a
           class="social-btn bili"
           href="https://space.bilibili.com/1996138719"
@@ -51,13 +50,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="切换语言 / Switch Language">
           EN
         </button>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
           深色模式
         </button>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" data-i18n="menuBtn">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开或收起菜单" aria-expanded="false" data-i18n="menuBtn">
           菜单
         </button>
       </div>
@@ -68,14 +67,11 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="eyebrow" data-i18n="eyebrow">PERSONAL HOMEPAGE · XIAONENG233 / DANENG</p>
-          <h1>
-            <span data-i18n="heroGreeting">你好，我是</span>
-            <span class="highlight" data-i18n="heroName">学神小能</span>
-          </h1>
-          <p class="aka-line" data-i18n="akaLine">英文名：Xiaoneng233 / DANenG</p>
+          <p class="eyebrow" data-i18n="eyebrow">PERSONAL HOMEPAGE</p>
+          <h1 data-i18n-html="heroTitle">你好，我是 <span>学神小能</span></h1>
+          <p class="subtitle-alias" data-i18n="heroAlias">英文名：Xiaoneng233 / DANenG</p>
           <p class="lead" data-i18n="heroLead">
-            欢迎来到我的个人空间。这里汇总了我的视频频道、开源代码仓库与交流社区，欢迎随时点击按钮找到我。
+            这里记录我的创作、折腾与日常分享。喜欢做有趣的小工具、写代码、剪辑视频，也喜欢在社区里和大家交流。
           </p>
           <div class="cta-row">
             <a
@@ -87,52 +83,29 @@
             >
               加入 Discord Server
             </a>
-            <a
-              class="secondary-btn"
-              href="https://github.com/xiaoneng233"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="ctaGithub"
-            >
-              访问 GitHub 主页
-            </a>
+            <a class="secondary-btn" href="#projects" data-i18n="ctaExplore">看看我在做什么</a>
           </div>
         </div>
 
-        <aside class="quick-card" aria-label="Platform Links">
-          <h2 data-i18n="quickTitle">找到我</h2>
-          <p class="card-desc" data-i18n="quickDesc">点击下方卡片直达各个平台主页：</p>
+        <aside class="quick-card" aria-label="快速跳转卡片">
+          <h2 data-i18n="findMeTitle">找到我</h2>
+          <p class="card-desc" data-i18n="findMeDesc">点击下方按钮直接前往对应平台主页：</p>
           <div class="quick-links">
             <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="platform-name">Bilibili</span>
-                <small data-i18n="biliSub">视频动态、日常折腾与投稿 →</small>
-              </div>
-              <span class="badge bili-dot"></span>
+              <span>Bilibili</span>
+              <small data-i18n="biliDesc">视频动态与长片投稿 →</small>
             </a>
-
             <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="platform-name">YouTube</span>
-                <small data-i18n="ytSub">@xiaoneng233 频道与合集 →</small>
-              </div>
-              <span class="badge yt-dot"></span>
+              <span>YouTube</span>
+              <small data-i18n="ytDesc">频道合集与日常记录 →</small>
             </a>
-
             <a href="https://discord.gg/d6mM3H3jTJ" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="platform-name">Discord Server</span>
-                <small data-i18n="dcSub">加入服务器一起聊天与交流 →</small>
-              </div>
-              <span class="badge dc-dot"></span>
+              <span>Discord Server</span>
+              <small data-i18n="dcDesc">聊天、语音与交流社区 →</small>
             </a>
-
             <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="platform-name">GitHub</span>
-                <small data-i18n="ghSub">开源项目、代码仓库与网站源码 →</small>
-              </div>
-              <span class="badge gh-dot"></span>
+              <span>GitHub</span>
+              <small data-i18n="ghDesc">开源仓库与代码项目 →</small>
             </a>
           </div>
         </aside>
@@ -143,26 +116,26 @@
       <div class="container">
         <h2 data-i18n="aboutTitle">关于我</h2>
         <p class="section-intro" data-i18n="aboutIntro">
-          我是学神小能（Xiaoneng233 / DANenG），喜欢折腾编程开发、游戏制作、音视频创作与各种有趣的技术小项目。保持好奇，持续创造。
+          我是学神小能（Xiaoneng233 / DANenG）。保持好奇心，把零散的想法变成看得见、玩得起来的作品。欢迎随时通过上方社交按钮找到我。
         </p>
       </div>
     </section>
 
     <section id="projects" class="section section-alt">
       <div class="container">
-        <h2 data-i18n="projectsTitle">探索与日常</h2>
+        <h2 data-i18n="projectsTitle">作品与日常</h2>
         <div class="cards">
           <article class="card">
-            <h3 data-i18n="card1Title">代码与独立项目</h3>
-            <p data-i18n="card1Desc">在 GitHub 分享个人项目、实用工具、网页与游戏开发相关代码。</p>
+            <h3 data-i18n="card1Title">独立开发与小工具</h3>
+            <p data-i18n="card1Desc">动手做游戏、实用脚本与网页小项目，享受从零搭出原型到打磨细节的过程。</p>
           </article>
           <article class="card">
-            <h3 data-i18n="card2Title">视频创作与记录</h3>
-            <p data-i18n="card2Desc">在 Bilibili 与 YouTube 发布视频内容，记录创作过程与灵感分享。</p>
+            <h3 data-i18n="card2Title">音视频与剪辑折腾</h3>
+            <p data-i18n="card2Desc">记录创作过程、教程分享与趣味剪辑，主要发布在 Bilibili 与 YouTube。</p>
           </article>
           <article class="card">
-            <h3 data-i18n="card3Title">社区与即时交流</h3>
-            <p data-i18n="card3Desc">欢迎加入我的 Discord Server，和大家一起讨论想法、联机与闲聊。</p>
+            <h3 data-i18n="card3Title">社区与开源交流</h3>
+            <p data-i18n="card3Desc">在 Discord Server 一起聊天开黑，也会把有意思的代码项目放在 GitHub 上分享。</p>
           </article>
         </div>
       </div>
@@ -171,10 +144,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>
-        © <span id="year"></span>
-        <span data-i18n="footerName">学神小能 (Xiaoneng233 / DANenG)</span>. All rights reserved.
-      </span>
+      <span>© <span id="year"></span> <span data-i18n="footerName">学神小能 (Xiaoneng233 / DANenG)</span>. All rights reserved.</span>
       <div class="footer-links">
         <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">Bilibili</a>
         <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">YouTube</a>
