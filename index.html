@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#faf7f2" />
-  <title>个人主页 — 学神小能</title>
-  <meta name="description" content="学神小能的个人主页，欢迎通过 Bilibili、YouTube、Discord 或 GitHub 找到我。" />
+  <title>学神小能 — 个人主页</title>
+  <meta name="description" content="学神小能的个人主页，欢迎通过 GitHub、Bilibili、YouTube 或 Discord 找到我。" />
   <link rel="icon" href="./assets/avatar.png" type="image/png" />
   <script>
     (function () {
@@ -24,63 +24,6 @@
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body class="page-enter">
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <img src="./assets/avatar.png" alt="学神小能" class="brand-avatar" />
-        <span>学神小能</span>
-      </a>
-
-      <nav class="nav-links" id="navLinks" aria-label="主导航">
-        <a href="#about">关于我</a>
-        <a href="#projects">作品与日常</a>
-        <a href="./videos/">代表作视频</a>
-        <a href="./community/">社区与挂件</a>
-        <a
-          class="social-btn bili"
-          href="https://space.bilibili.com/1996138719"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Bilibili
-        </a>
-        <a
-          class="social-btn yt"
-          href="https://www.youtube.com/@xiaoneng233"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          YouTube
-        </a>
-        <a
-          class="social-btn dc"
-          href="https://discord.gg/d6mM3H3jTJ"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Discord Server
-        </a>
-        <a
-          class="social-btn gh"
-          href="https://github.com/xiaoneng233"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
-          深色模式
-        </button>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开或收起菜单" aria-expanded="false">
-          菜单
-        </button>
-      </div>
-    </div>
-  </header>
-
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
@@ -98,9 +41,9 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              加入 Discord Server
+              加入 Discord 社区
             </a>
-            <a class="secondary-btn" href="#projects">看看我在做什么</a>
+            <a class="secondary-btn" href="./videos/">看看代表作视频</a>
           </div>
         </div>
 
@@ -108,6 +51,10 @@
           <h2>找到我</h2>
           <p class="card-desc">点击下方按钮直接前往对应平台主页：</p>
           <div class="quick-links">
+            <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <small>开源项目与代码仓库 →</small>
+            </a>
             <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">
               <span>Bilibili</span>
               <small>视频动态与长片投稿 →</small>
@@ -117,12 +64,8 @@
               <small>频道合集与日常记录 →</small>
             </a>
             <a href="https://discord.gg/d6mM3H3jTJ" target="_blank" rel="noopener noreferrer">
-              <span>Discord Server</span>
+              <span>Discord</span>
               <small>聊天、语音与交流社区 →</small>
-            </a>
-            <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
-              <small>开源项目与代码仓库 →</small>
             </a>
           </div>
         </aside>
@@ -152,25 +95,14 @@
           </article>
           <article class="card">
             <h3>社区与闲聊空间</h3>
-            <p>Discord Server 是平时交流想法、分享灵感和一起玩耍的基地，欢迎加入。</p>
+            <p>Discord 社区是平时交流想法、分享灵感和一起玩耍的基地，欢迎加入。</p>
           </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> 学神小能. All rights reserved.</span>
-      <div class="footer-links">
-        <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">Bilibili</a>
-        <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://discord.gg/d6mM3H3jTJ" target="_blank" rel="noopener noreferrer">Discord Server</a>
-        <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
+  <script src="./js/layout.js"></script>
   <script src="./js/main.js"></script>
 </body>
 </html>

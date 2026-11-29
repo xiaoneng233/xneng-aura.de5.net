@@ -1,14 +1,8 @@
 (function () {
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
-
   const htmlEl = document.documentElement;
-  const themeToggle = document.getElementById("themeToggle");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
 
-  function syncThemeUI(theme) {
+  function syncThemeUI(theme, themeToggle) {
     if (themeToggle) {
       themeToggle.textContent = theme === "dark" ? "浅色模式" : "深色模式";
     }
@@ -27,50 +21,66 @@
     }
   }
 
-  function applyTheme(theme) {
-    htmlEl.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem("theme", theme);
-    } catch (e) {}
-    syncThemeUI(theme);
-  }
+  function initSiteChrome() {
+    const themeToggle = document.getElementById("themeToggle");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const socialGroup = document.getElementById("socialGroup");
 
-  const currentTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  syncThemeUI(currentTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const active = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      applyTheme(active === "dark" ? "light" : "dark");
-    });
-  }
-
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  function closeMenu() {
-    if (navLinks && menuToggle) {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem("theme", theme);
+      } catch (e) {}
+      syncThemeUI(theme, themeToggle);
     }
+
+    const currentTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    syncThemeUI(currentTheme, themeToggle);
+
+    if (themeToggle && !themeToggle.dataset.bound) {
+      themeToggle.dataset.bound = "true";
+      themeToggle.addEventListener("click", () => {
+        const active = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(active === "dark" ? "light" : "dark");
+      });
+    }
+
+    function closeMenu() {
+      if (navLinks) navLinks.classList.remove("open");
+      if (socialGroup) socialGroup.classList.remove("open");
+      if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (menuToggle && !menuToggle.dataset.bound) {
+      menuToggle.dataset.bound = "true";
+      menuToggle.addEventListener("click", () => {
+        const nextOpen = !(navLinks && navLinks.classList.contains("open"));
+        if (navLinks) navLinks.classList.toggle("open", nextOpen);
+        if (socialGroup) socialGroup.classList.toggle("open", nextOpen);
+        menuToggle.setAttribute("aria-expanded", String(nextOpen));
+      });
+
+      document.querySelectorAll(".site-header a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+    }
+
+    return { closeMenu, themeToggle };
   }
 
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
+  let chromeState = initSiteChrome();
 
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-  }
+  window.addEventListener("DOMContentLoaded", () => {
+    chromeState = initSiteChrome();
+  });
 
   window.addEventListener("pageshow", () => {
     document.body.classList.remove("page-leaving");
-    closeMenu();
+    chromeState = initSiteChrome();
+    chromeState.closeMenu();
     const latestTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    syncThemeUI(latestTheme);
+    syncThemeUI(latestTheme, chromeState.themeToggle);
   });
 
   document.addEventListener("click", (event) => {
@@ -97,7 +107,7 @@
     if (url.origin !== window.location.origin) return;
 
     event.preventDefault();
-    closeMenu();
+    chromeState.closeMenu();
     document.body.classList.add("page-leaving");
     setTimeout(() => {
       window.location.href = link.href;
