@@ -6,26 +6,28 @@
 
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
-  const savedTheme = localStorage.getItem("theme");
 
-  function applyTheme(theme) {
-    htmlEl.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
+  function syncThemeButton(theme) {
     if (themeToggle) {
       themeToggle.textContent = theme === "dark" ? "浅色模式" : "深色模式";
     }
   }
 
-  if (savedTheme === "dark" || savedTheme === "light") {
-    applyTheme(savedTheme);
-  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    applyTheme("dark");
+  function applyTheme(theme) {
+    htmlEl.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {}
+    syncThemeButton(theme);
   }
+
+  const currentTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  syncThemeButton(currentTheme);
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const current = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      applyTheme(current === "dark" ? "light" : "dark");
+      const active = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(active === "dark" ? "light" : "dark");
     });
   }
 
@@ -45,9 +47,13 @@
       });
     });
   }
-})();
 
-// 站内链接平滑淡出跳转（排除新窗口、锚点、外链）
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("page-leaving");
+    const latestTheme = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    syncThemeButton(latestTheme);
+  });
+
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (!link) return;
@@ -77,3 +83,4 @@
       window.location.href = link.href;
     }, 150);
   });
+})();

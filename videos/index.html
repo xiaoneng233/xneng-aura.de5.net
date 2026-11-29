@@ -6,6 +6,16 @@
   <title>代表作视频 — 学神小能</title>
   <meta name="description" content="学神小能的代表作视频合集，收录 Bilibili 与 YouTube 精选投稿。" />
   <link rel="icon" href="../assets/avatar.png" type="image/png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
@@ -73,7 +83,6 @@
           这里收录了我在 Bilibili 与 YouTube 上最满意的一些作品，点击任意气泡即可直达播放页面。
         </p>
 
-        <!-- 平台筛选按钮 -->
         <div class="filter-bar" role="tablist" aria-label="按平台筛选视频">
           <button type="button" class="filter-btn active" data-filter="all">全部作品</button>
           <button type="button" class="filter-btn" data-filter="bilibili">Bilibili</button>
@@ -85,7 +94,6 @@
     <section class="section bubble-section">
       <div class="container">
         <div class="bubble-field" id="bubbleField">
-          <!-- 气泡 1：Bilibili 示例（大气泡） -->
           <a
             class="video-bubble size-lg"
             data-platform="bilibili"
@@ -99,7 +107,6 @@
             <span class="bubble-cta">前往 B 站观看 →</span>
           </a>
 
-          <!-- 气泡 2：YouTube 示例（大气泡） -->
           <a
             class="video-bubble size-lg"
             data-platform="youtube"
@@ -113,7 +120,6 @@
             <span class="bubble-cta">在 YouTube 观看 →</span>
           </a>
 
-          <!-- 气泡 3：Bilibili 示例（中气泡） -->
           <a
             class="video-bubble size-md"
             data-platform="bilibili"
@@ -127,7 +133,6 @@
             <span class="bubble-cta">点击播放 →</span>
           </a>
 
-          <!-- 气泡 4：YouTube 示例（中气泡） -->
           <a
             class="video-bubble size-md"
             data-platform="youtube"
@@ -141,7 +146,6 @@
             <span class="bubble-cta">Watch Now →</span>
           </a>
 
-          <!-- 气泡 5：Bilibili 示例（小气泡） -->
           <a
             class="video-bubble size-sm"
             data-platform="bilibili"
@@ -155,7 +159,6 @@
             <span class="bubble-cta">去看看 →</span>
           </a>
 
-          <!-- 气泡 6：YouTube 示例（小气泡） -->
           <a
             class="video-bubble size-sm"
             data-platform="youtube"
