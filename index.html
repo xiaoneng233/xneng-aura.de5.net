@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>学神小能 | Xiaoneng233 — 个人主页</title>
-  <meta name="description" content="学神小能 (Xiaoneng233 / DANenG) 的个人主页，欢迎通过 Bilibili、YouTube、Discord 或 GitHub 找到我。" />
+  <title>学神小能 - 个人主页</title>
+  <meta
+    name="description"
+    content="学神小能的个人主页，欢迎关注我的 Bilibili、YouTube、GitHub 或加入我的 Discord 服务器！"
+  />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top" class="brand" data-i18n="brand">学神小能</a>
+      <a href="#top" class="brand" data-i18n="name">学神小能</a>
 
-      <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <nav class="nav-links" id="navLinks" aria-label="主导航" data-i18n-aria="navAria">
         <a href="#about" data-i18n="navAbout">关于我</a>
         <a href="#projects" data-i18n="navProjects">作品与日常</a>
         <a
@@ -50,13 +53,33 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="切换语言 / Switch Language">
+        <button
+          type="button"
+          class="action-btn lang-toggle"
+          id="langToggle"
+          aria-label="切换语言"
+          data-i18n-aria="langToggleAria"
+        >
           EN
         </button>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
+        <button
+          type="button"
+          class="action-btn theme-toggle"
+          id="themeToggle"
+          aria-label="切换深浅色主题"
+          data-i18n-aria="themeToggleAria"
+        >
           深色模式
         </button>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开或收起菜单" aria-expanded="false" data-i18n="menuBtn">
+        <button
+          type="button"
+          class="action-btn menu-toggle"
+          id="menuToggle"
+          aria-label="展开或收起菜单"
+          data-i18n-aria="menuToggleAria"
+          aria-expanded="false"
+          data-i18n="menu"
+        >
           菜单
         </button>
       </div>
@@ -67,9 +90,10 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="eyebrow" data-i18n="eyebrow">PERSONAL HOMEPAGE</p>
-          <h1 data-i18n-html="heroTitle">你好，我是 <span>学神小能</span></h1>
-          <p class="subtitle-alias" data-i18n="heroAlias">英文名：Xiaoneng233 / DANenG</p>
+          <p class="eyebrow" data-i18n="eyebrow">个人主页</p>
+          <h1>
+            <span class="greeting-text" data-i18n="heroGreeting">你好，我是 </span><span class="highlight-name" data-i18n="name">学神小能</span>
+          </h1>
           <p class="lead" data-i18n="heroLead">
             这里记录我的创作、折腾与日常分享。喜欢做有趣的小工具、写代码、剪辑视频，也喜欢在社区里和大家交流。
           </p>
@@ -83,29 +107,29 @@
             >
               加入 Discord Server
             </a>
-            <a class="secondary-btn" href="#projects" data-i18n="ctaExplore">看看我在做什么</a>
+            <a class="secondary-btn" href="#projects" data-i18n="ctaProjects">看看我在做什么</a>
           </div>
         </div>
 
-        <aside class="quick-card" aria-label="快速跳转卡片">
+        <aside class="quick-card" aria-label="快速跳转卡片" data-i18n-aria="quickCardAria">
           <h2 data-i18n="findMeTitle">找到我</h2>
           <p class="card-desc" data-i18n="findMeDesc">点击下方按钮直接前往对应平台主页：</p>
           <div class="quick-links">
             <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">
               <span>Bilibili</span>
-              <small data-i18n="biliDesc">视频动态与长片投稿 →</small>
+              <small data-i18n="linkBiliDesc">视频动态与长片投稿 →</small>
             </a>
             <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">
               <span>YouTube</span>
-              <small data-i18n="ytDesc">频道合集与日常记录 →</small>
+              <small data-i18n="linkYtDesc">频道合集与日常记录 →</small>
             </a>
             <a href="https://discord.gg/d6mM3H3jTJ" target="_blank" rel="noopener noreferrer">
               <span>Discord Server</span>
-              <small data-i18n="dcDesc">聊天、语音与交流社区 →</small>
+              <small data-i18n="linkDcDesc">聊天、语音与交流社区 →</small>
             </a>
             <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">
               <span>GitHub</span>
-              <small data-i18n="ghDesc">开源仓库与代码项目 →</small>
+              <small data-i18n="linkGhDesc">开源代码与项目仓库 →</small>
             </a>
           </div>
         </aside>
@@ -115,8 +139,8 @@
     <section id="about" class="section">
       <div class="container">
         <h2 data-i18n="aboutTitle">关于我</h2>
-        <p class="section-intro" data-i18n="aboutIntro">
-          我是学神小能（Xiaoneng233 / DANenG）。保持好奇心，把零散的想法变成看得见、玩得起来的作品。欢迎随时通过上方社交按钮找到我。
+        <p class="section-intro" data-i18n="aboutDesc">
+          保持好奇心，把零散的想法变成看得见、玩得起来的作品。欢迎随时通过上方社交按钮找到我。
         </p>
       </div>
     </section>
@@ -134,8 +158,8 @@
             <p data-i18n="card2Desc">记录创作过程、教程分享与趣味剪辑，主要发布在 Bilibili 与 YouTube。</p>
           </article>
           <article class="card">
-            <h3 data-i18n="card3Title">社区与开源交流</h3>
-            <p data-i18n="card3Desc">在 Discord Server 一起聊天开黑，也会把有意思的代码项目放在 GitHub 上分享。</p>
+            <h3 data-i18n="card3Title">社区与闲聊空间</h3>
+            <p data-i18n="card3Desc">Discord Server 是平时交流想法、分享灵感和一起玩耍的基地，欢迎加入。</p>
           </article>
         </div>
       </div>
@@ -144,7 +168,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> <span data-i18n="footerName">学神小能 (Xiaoneng233 / DANenG)</span>. All rights reserved.</span>
+      <span>
+        © <span id="year"></span> <span data-i18n="footerOwner">学神小能 (Xiaoneng233). 保留所有权利。</span>
+      </span>
       <div class="footer-links">
         <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">Bilibili</a>
         <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">YouTube</a>
