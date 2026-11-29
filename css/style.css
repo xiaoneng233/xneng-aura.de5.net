@@ -23,7 +23,7 @@ html[data-theme="dark"] {
   --border: #2c313c;
   --accent: #60a5fa;
   --accent-hover: #3b82f6;
-  --gh: #374151;
+  --gh: #373e47;
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
@@ -51,7 +51,7 @@ a {
 }
 
 .container {
-  width: min(1120px, 92%);
+  width: min(1140px, 92%);
   margin: 0 auto;
 }
 
@@ -109,7 +109,6 @@ a {
   font-size: 0.88rem;
   font-weight: 600;
   color: #ffffff;
-  white-space: nowrap;
   transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
@@ -147,19 +146,18 @@ a {
   border: 1px solid var(--border);
   background-color: var(--surface);
   color: var(--text);
-  padding: 7px 11px;
+  padding: 7px 12px;
   border-radius: 10px;
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .lang-toggle:hover,
 .theme-toggle:hover,
 .menu-toggle:hover {
-  border-color: var(--accent);
+  background-color: var(--bg-alt);
 }
 
 .menu-toggle {
@@ -181,22 +179,22 @@ a {
 .eyebrow {
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   color: var(--accent);
   margin-bottom: 10px;
 }
 
 h1 {
-  font-size: clamp(2.1rem, 4.4vw, 3.15rem);
+  font-size: clamp(2.05rem, 4.4vw, 3.1rem);
   line-height: 1.2;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
-h1 .highlight {
+h1 span {
   color: var(--accent);
 }
 
-.aka-line {
+.subtitle-alias {
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--muted);
@@ -285,32 +283,19 @@ h1 .highlight {
 
 .quick-links a:hover {
   border-color: var(--accent);
-  transform: translateX(3px);
+  transform: translateX(2px);
 }
 
-.quick-links .platform-name {
-  display: block;
-  font-weight: 700;
-  font-size: 0.98rem;
+.quick-links span {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .quick-links small {
-  display: block;
   color: var(--muted);
   font-size: 0.84rem;
+  text-align: right;
 }
-
-.badge {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.bili-dot { background-color: var(--bili); }
-.yt-dot { background-color: var(--yt); }
-.dc-dot { background-color: var(--dc); }
-.gh-dot { background-color: var(--gh); }
 
 /* 内容分区 */
 .section {
@@ -383,7 +368,7 @@ h1 .highlight {
 }
 
 /* 响应式适配 */
-@media (max-width: 920px) {
+@media (max-width: 940px) {
   .hero-grid,
   .cards {
     grid-template-columns: 1fr;
