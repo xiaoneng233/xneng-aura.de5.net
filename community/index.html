@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf7f2" />
+  <title>社区与交流 — 学神小能</title>
+  <meta name="description" content="学神小能的社区页面，查看实时 Discord 服务器状态与加入方式。" />
+  <link rel="icon" href="../assets/avatar.png" type="image/png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="page-enter">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/avatar.png" alt="学神小能" class="brand-avatar" />
+        <span>学神小能</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="../index.html">返回主页</a>
+        <a href="../videos/">代表作视频</a>
+        <a href="./index.html" class="active-nav">社区与挂件</a>
+        <a
+          class="social-btn bili"
+          href="https://space.bilibili.com/1996138719"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Bilibili
+        </a>
+        <a
+          class="social-btn yt"
+          href="https://www.youtube.com/@xiaoneng233"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube
+        </a>
+        <a
+          class="social-btn dc"
+          href="https://discord.gg/d6mM3H3jTJ"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Discord Server
+        </a>
+        <a
+          class="social-btn gh"
+          href="https://github.com/xiaoneng233"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
+          深色模式
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开或收起菜单" aria-expanded="false">
+          菜单
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="community-hero">
+      <div class="container">
+        <p class="eyebrow">COMMUNITY & DISCORD</p>
+        <h1>欢迎来到 <span>我的社区</span></h1>
+        <p class="lead">
+          平时聊天吹水、分享创作灵感、交流代码与视频折腾都在这里。右侧挂件可查看当前在线状态，点击按钮即可直接加入。
+        </p>
+      </div>
+    </section>
+
+    <section class="section community-section">
+      <div class="container community-grid">
+        <div class="community-info">
+          <div class="card">
+            <h2>加入 Discord Server</h2>
+            <p>
+              无论你是来看视频、聊折腾、找同好还是随便逛逛，都欢迎直接进来打个招呼。
+            </p>
+            <div class="cta-row" style="margin-top: 18px;">
+              <a
+                class="primary-btn"
+                href="https://discord.gg/d6mM3H3jTJ"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                立即加入服务器
+              </a>
+              <a class="secondary-btn" href="../videos/">看看代表作视频</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>社区氛围与小约定</h3>
+            <ul class="info-list">
+              <li>友善交流、尊重彼此，不刷屏、不发广告或违规链接。</li>
+              <li>遇到技术折腾或创作卡点，欢迎在对应频道发帖/提问一起看。</li>
+              <li>视频更新动态、新想法与随手记也会在服务器里第一时间分享。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>挂件没有显示在线成员？</h3>
+            <p>
+              如果右侧挂件提示无法加载或成员为空，请确认 Discord 服务端已开启 <strong>Server Widget</strong>，或检查当前网络是否能正常访问 Discord。
+            </p>
+          </div>
+        </div>
+
+        <aside class="discord-panel" aria-label="Discord 服务器实时挂件">
+          <div class="discord-widget-box">
+            <iframe
+              id="discordWidget"
+              src="https://discord.com/widget?id=1244179488703774832&theme=light"
+              width="350"
+              height="500"
+              allowtransparency="true"
+              frameborder="0"
+              sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+              title="Discord 服务器挂件"
+            ></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> 学神小能. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="../index.html">返回主页</a>
+        <a href="../videos/">代表作视频</a>
+        <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://discord.gg/d6mM3H3jTJ" target="_blank" rel="noopener noreferrer">Discord Server</a>
+        <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

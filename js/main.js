@@ -15,6 +15,16 @@
     if (metaTheme) {
       metaTheme.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
     }
+    const discordWidget = document.getElementById("discordWidget");
+    if (discordWidget) {
+      try {
+        const widgetUrl = new URL(discordWidget.src);
+        widgetUrl.searchParams.set("theme", theme === "dark" ? "dark" : "light");
+        if (discordWidget.src !== widgetUrl.toString()) {
+          discordWidget.src = widgetUrl.toString();
+        }
+      } catch (e) {}
+    }
   }
 
   function applyTheme(theme) {

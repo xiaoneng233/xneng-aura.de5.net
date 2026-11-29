@@ -631,3 +631,66 @@ h1 span {
     padding: 20px;
   }
 }
+
+/* =========================================
+   社区子页面与 Discord 挂件样式
+   ========================================= */
+.community-hero {
+  padding: 56px 0 20px;
+}
+
+.community-section {
+  padding-top: 24px;
+  padding-bottom: 76px;
+}
+
+.community-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.community-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-list {
+  margin-top: 10px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.info-list li + li {
+  margin-top: 6px;
+}
+
+.discord-panel {
+  display: flex;
+  justify-content: center;
+}
+
+.discord-widget-box {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.discord-widget-box iframe {
+  width: 100%;
+  max-width: 350px;
+  height: 500px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background-color: var(--surface);
+}
+
+@media (max-width: 920px) {
+  .community-grid {
+    grid-template-columns: 1fr;
+  }
+}
