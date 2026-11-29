@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代表作视频 — 学神小能</title>
+  <meta name="description" content="学神小能的代表作视频合集，收录 Bilibili 与 YouTube 精选投稿。" />
+  <link rel="icon" href="../assets/avatar.png" type="image/png" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/avatar.png" alt="学神小能" class="brand-avatar" />
+        <span>学神小能</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="../index.html">返回主页</a>
+        <a href="./index.html" class="active-nav">代表作视频</a>
+        <a
+          class="social-btn bili"
+          href="https://space.bilibili.com/1996138719"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Bilibili
+        </a>
+        <a
+          class="social-btn yt"
+          href="https://www.youtube.com/@xiaoneng233"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube
+        </a>
+        <a
+          class="social-btn dc"
+          href="https://discord.gg/d6mM3H3jTJ"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Discord Server
+        </a>
+        <a
+          class="social-btn gh"
+          href="https://github.com/xiaoneng233"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深浅色主题">
+          深色模式
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开或收起菜单" aria-expanded="false">
+          菜单
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="videos-hero">
+      <div class="container">
+        <p class="eyebrow">FEATURED VIDEOS</p>
+        <h1>我的 <span>代表作视频</span></h1>
+        <p class="lead">
+          这里收录了我在 Bilibili 与 YouTube 上最满意的一些作品，点击任意气泡即可直达播放页面。
+        </p>
+
+        <!-- 平台筛选按钮 -->
+        <div class="filter-bar" role="tablist" aria-label="按平台筛选视频">
+          <button type="button" class="filter-btn active" data-filter="all">全部作品</button>
+          <button type="button" class="filter-btn" data-filter="bilibili">Bilibili</button>
+          <button type="button" class="filter-btn" data-filter="youtube">YouTube</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bubble-section">
+      <div class="container">
+        <div class="bubble-field" id="bubbleField">
+          <!-- 气泡 1：Bilibili 示例（大气泡） -->
+          <a
+            class="video-bubble size-lg"
+            data-platform="bilibili"
+            href="https://www.bilibili.com/video/你的BV号1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="bubble-badge bili">Bilibili</span>
+            <h3>代表作视频标题一</h3>
+            <p>一句话介绍这期视频的核心看点、制作背景或亮点内容。</p>
+            <span class="bubble-cta">前往 B 站观看 →</span>
+          </a>
+
+          <!-- 气泡 2：YouTube 示例（大气泡） -->
+          <a
+            class="video-bubble size-lg"
+            data-platform="youtube"
+            href="https://www.youtube.com/watch?v=你的视频ID1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="bubble-badge yt">YouTube</span>
+            <h3>Featured Video Title #2</h3>
+            <p>这里写 YouTube 代表作的简介、剪辑思路或演示内容。</p>
+            <span class="bubble-cta">在 YouTube 观看 →</span>
+          </a>
+
+          <!-- 气泡 3：Bilibili 示例（中气泡） -->
+          <a
+            class="video-bubble size-md"
+            data-platform="bilibili"
+            href="https://www.bilibili.com/video/你的BV号2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="bubble-badge bili">Bilibili</span>
+            <h3>趣味折腾 / 实况精选</h3>
+            <p>记录一次有意思的尝试或高能瞬间，欢迎弹幕互动。</p>
+            <span class="bubble-cta">点击播放 →</span>
+          </a>
+
+          <!-- 气泡 4：YouTube 示例（中气泡） -->
+          <a
+            class="video-bubble size-md"
+            data-platform="youtube"
+            href="https://www.youtube.com/watch?v=你的视频ID2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="bubble-badge yt">YouTube</span>
+            <h3>Showcase & Highlights</h3>
+            <p>精选合集或海外频道同步发布的热门视频片段。</p>
+            <span class="bubble-cta">Watch Now →</span>
+          </a>
+
+          <!-- 气泡 5：Bilibili 示例（小气泡） -->
+          <a
+            class="video-bubble size-sm"
+            data-platform="bilibili"
+            href="https://www.bilibili.com/video/你的BV号3"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="bubble-badge bili">Bilibili</span>
+            <h3>短片 / 小彩蛋投稿</h3>
+            <p>轻松简短的日常整活或技术小演示。</p>
+            <span class="bubble-cta">去看看 →</span>
+          </a>
+
+          <!-- 气泡 6：YouTube 示例（小气泡） -->
+          <a
+            class="video-bubble size-sm"
+            data-platform="youtube"
+            href="https://www.youtube.com/watch?v=你的视频ID3"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="bubble-badge yt">YouTube</span>
+            <h3>Mini Clip / Devlog</h3>
+            <p>开发日常随手记或短小精悍的演示视频。</p>
+            <span class="bubble-cta">Open →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> 学神小能. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="../index.html">返回主页</a>
+        <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://discord.gg/d6mM3H3jTJ" target="_blank" rel="noopener noreferrer">Discord Server</a>
+        <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const bubbles = document.querySelectorAll(".video-bubble");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const target = btn.getAttribute("data-filter");
+          bubbles.forEach((bubble) => {
+            const platform = bubble.getAttribute("data-platform");
+            if (target === "all" || platform === target) {
+              bubble.classList.remove("is-hidden");
+            } else {
+              bubble.classList.add("is-hidden");
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
