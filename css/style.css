@@ -605,3 +605,28 @@ h1 span {
     padding: 22px;
   }
 }
+
+/* =========================================
+   页面切换平滑过渡
+   ========================================= */
+@view-transition {
+  navigation: auto;
+}
+
+body {
+  opacity: 1;
+  transition: opacity 0.22s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+body.page-leaving {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+  .video-bubble {
+    animation: none;
+  }
+}
