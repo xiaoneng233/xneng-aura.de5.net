@@ -37,7 +37,7 @@
           <nav class="nav-links" id="navLinks" aria-label="主导航">
             <a href="${homeHref}" class="${isHomePage ? "active-nav" : ""}">主页</a>
             <a href="${videosHref}" class="${isVideosPage ? "active-nav" : ""}">代表作视频</a>
-            <a href="${communityHref}" class="${isCommunityPage ? "active-nav" : ""}">Discord社区</a>
+            <a href="${communityHref}" class="${isCommunityPage ? "active-nav" : ""}">Discord 社区</a>
           </nav>
         </div>
 
