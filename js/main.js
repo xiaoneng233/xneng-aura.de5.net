@@ -114,3 +114,43 @@
     }, 90);
   });
 })();
+
+// 鼠标悬停或触控开始时预取同源站内页面，加快点击后的加载速度
+  const prefetchedUrls = new Set();
+
+  function prefetchSameOriginLink(link) {
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (
+      !href ||
+      href.startsWith("#") ||
+      href.startsWith("http") ||
+      href.startsWith("mailto:") ||
+      href.startsWith("tel:") ||
+      link.target === "_blank"
+    ) {
+      return;
+    }
+
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+
+    const normalized = url.pathname + url.search;
+    if (prefetchedUrls.has(normalized)) return;
+    prefetchedUrls.add(normalized);
+
+    const hint = document.createElement("link");
+    hint.rel = "prefetch";
+    hint.href = url.href;
+    document.head.appendChild(hint);
+  }
+
+  document.addEventListener("pointerenter", (event) => {
+    const link = event.target.closest("a");
+    if (link) prefetchSameOriginLink(link);
+  }, true);
+
+  document.addEventListener("touchstart", (event) => {
+    const link = event.target.closest("a");
+    if (link) prefetchSameOriginLink(link);
+  }, { passive: true });
