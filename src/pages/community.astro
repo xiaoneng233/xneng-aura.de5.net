@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import DiscordWidget from "../components/DiscordWidget.astro";
 ---
 
 <BaseLayout
@@ -56,18 +57,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
 
       <aside class="discord-panel" aria-label="Discord 服务器实时挂件">
-        <div class="discord-widget-box">
-          <iframe
-            id="discordWidget"
-            src="https://discord.com/widget?id=1244179488703774832&theme=dark"
-            width="400"
-            height="580"
-            allowtransparency="true"
-            frameborder="0"
-            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
-            title="Discord 服务器挂件"
-          ></iframe>
-        </div>
+        <DiscordWidget serverId="1244179488703774832" width={400} height={580} />
       </aside>
     </div>
   </section>

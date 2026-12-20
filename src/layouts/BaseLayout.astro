@@ -25,30 +25,28 @@ const { title, description, currentPath } = Astro.props;
   <ClientRouter />
   <script is:inline>
     (function () {
-      function applyInitialTheme() {
+      function resolveTheme() {
         try {
           var saved = localStorage.getItem("theme");
-          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
-          document.documentElement.setAttribute("data-theme", theme);
-          var metaTheme = document.querySelector('meta[name="theme-color"]');
-          if (metaTheme) {
-            metaTheme.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
-          }
+          if (saved === "dark" || saved === "light") return saved;
         } catch (e) {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
       }
-      applyInitialTheme();
+
+      function applyThemeToDoc(doc, theme) {
+        doc.documentElement.setAttribute("data-theme", theme);
+        var meta = doc.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
+        }
+      }
+
+      applyThemeToDoc(document, resolveTheme());
+
       document.addEventListener("astro:before-swap", function (ev) {
-        try {
-          var saved = localStorage.getItem("theme");
-          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
-          ev.newDocument.documentElement.setAttribute("data-theme", theme);
-          var meta = ev.newDocument.querySelector('meta[name="theme-color"]');
-          if (meta) {
-            meta.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
-          }
-        } catch (e) {}
+        applyThemeToDoc(ev.newDocument, resolveTheme());
       });
     })();
   </script>
@@ -69,7 +67,6 @@ const { title, description, currentPath } = Astro.props;
         var navLinks = document.getElementById("navLinks");
         var socialGroup = document.getElementById("socialGroup");
         var metaTheme = document.querySelector('meta[name="theme-color"]');
-        var discordWidget = document.getElementById("discordWidget");
 
         function syncThemeUI(theme) {
           if (themeToggle) {
@@ -77,15 +74,6 @@ const { title, description, currentPath } = Astro.props;
           }
           if (metaTheme) {
             metaTheme.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
-          }
-          if (discordWidget) {
-            try {
-              var u = new URL(discordWidget.src);
-              if (u.searchParams.get("theme") !== "dark") {
-                u.searchParams.set("theme", "dark");
-                discordWidget.src = u.toString();
-              }
-            } catch (e) {}
           }
         }
 

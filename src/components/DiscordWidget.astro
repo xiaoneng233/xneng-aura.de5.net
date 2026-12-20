@@ -1,0 +1,96 @@
+---
+interface Props {
+  serverId: string;
+  width?: number;
+  height?: number;
+  title?: string;
+}
+
+const {
+  serverId,
+  width = 400,
+  height = 580,
+  title = "Discord 服务器挂件"
+} = Astro.props;
+---
+
+<div class="discord-widget-box" data-discord-server-id={serverId}>
+  <iframe
+    id="discordWidget"
+    data-discord-widget
+    src={`https://discord.com/widget?id=${serverId}&theme=light`}
+    width={width}
+    height={height}
+    allowtransparency="true"
+    frameborder="0"
+    sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+    title={title}
+  ></iframe>
+</div>
+
+<script is:inline>
+  (function () {
+    var FALLBACK_SERVER_ID = "1244179488703774832";
+
+    function getSiteTheme() {
+      var attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "dark" || attr === "light") return attr;
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") return saved;
+      } catch (e) {}
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+
+    function syncDiscordWidgetTheme() {
+      var theme = getSiteTheme();
+      var boxes = document.querySelectorAll(".discord-widget-box");
+
+      boxes.forEach(function (box) {
+        var iframe = box.querySelector("iframe[data-discord-widget]");
+        if (!iframe) return;
+
+        var serverId = box.getAttribute("data-discord-server-id") || FALLBACK_SERVER_ID;
+        var targetSrc =
+          "https://discord.com/widget?id=" +
+          encodeURIComponent(serverId) +
+          "&theme=" +
+          theme;
+
+        box.setAttribute("data-widget-theme", theme);
+        iframe.style.colorScheme = theme;
+
+        if (iframe.getAttribute("src") !== targetSrc) {
+          iframe.setAttribute("src", targetSrc);
+        }
+      });
+    }
+
+    syncDiscordWidgetTheme();
+
+    if (!window.__discordWidgetObserverBound) {
+      window.__discordWidgetObserverBound = true;
+
+      var observer = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          if (mutations[i].attributeName === "data-theme") {
+            syncDiscordWidgetTheme();
+            break;
+          }
+        }
+      });
+
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+
+      document.addEventListener("astro:page-load", syncDiscordWidgetTheme);
+      window.addEventListener("storage", function (e) {
+        if (e.key === "theme") syncDiscordWidgetTheme();
+      });
+    }
+  })();
+</script>
