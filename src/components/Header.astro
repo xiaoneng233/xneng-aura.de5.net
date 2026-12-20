@@ -1,18 +1,23 @@
 ---
-const pathname = Astro.url.pathname;
-const isVideosPage = pathname.startsWith('/videos');
-const isCommunityPage = pathname.startsWith('/community');
-const isHomePage = !isVideosPage && !isCommunityPage;
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
 
 const links = {
-  github: 'https://github.com/xiaoneng233',
-  bilibili: 'https://space.bilibili.com/1996138719',
-  youtube: 'https://www.youtube.com/@xiaoneng233',
-  discord: 'https://discord.gg/d6mM3H3jTJ',
+  github: "https://github.com/xiaoneng233",
+  bilibili: "https://space.bilibili.com/1996138719",
+  youtube: "https://www.youtube.com/@xiaoneng233",
+  discord: "https://discord.gg/d6mM3H3jTJ"
 };
+
+const isHome = currentPath === "/";
+const isVideos = currentPath.startsWith("/videos");
+const isCommunity = currentPath.startsWith("/community");
 ---
 
-<header class="site-header" transition:persist>
+<header class="site-header">
   <div class="container nav-inner">
     <div class="nav-left">
       <a href="/" class="brand">
@@ -20,9 +25,9 @@ const links = {
         <span class="brand-name">学神小能</span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="主导航">
-        <a href="/" class={isHomePage ? 'active-nav' : ''}>主页</a>
-        <a href="/videos/" class={isVideosPage ? 'active-nav' : ''}>代表作视频</a>
-        <a href="/community/" class={isCommunityPage ? 'active-nav' : ''}>Discord 社区</a>
+        <a href="/" class={isHome ? "active-nav" : ""}>主页</a>
+        <a href="/videos" class={isVideos ? "active-nav" : ""}>代表作视频</a>
+        <a href="/community" class={isCommunity ? "active-nav" : ""}>Discord 社区</a>
       </nav>
     </div>
 

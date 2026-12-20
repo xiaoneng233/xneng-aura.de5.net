@@ -1,81 +1,80 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
   title="学神小能 — 个人主页"
   description="学神小能的个人主页，欢迎通过 GitHub、Bilibili、YouTube 或 Discord 找到我。"
+  currentPath="/"
 >
-  <div id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <div class="avatar-wrap">
-            <img src="/avatar.png" alt="学神小能的头像" class="hero-avatar" />
-          </div>
-          <p class="eyebrow">PERSONAL HOMEPAGE</p>
-          <h1>你好，我是 <span>学神小能</span></h1>
-          <p class="lead">
-            这里记录我的创作、折腾与日常分享。喜欢做有趣的小工具、写代码、剪辑视频，也喜欢在社区里和大家交流。
-          </p>
-          <div class="cta-row">
-            <a class="primary-btn" href="/community/">加入 Discord 社区</a>
-            <a class="secondary-btn" href="/videos/">看看代表作视频</a>
-          </div>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="avatar-wrap">
+          <img src="/avatar.png" alt="学神小能的头像" class="hero-avatar" />
         </div>
-
-        <aside class="quick-card" aria-label="快速跳转卡片">
-          <h2>找到我</h2>
-          <p class="card-desc">点击下方按钮直接前往对应平台主页：</p>
-          <div class="quick-links">
-            <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">
-              <span class="link-title">GitHub</span>
-              <small>开源项目与代码仓库 →</small>
-            </a>
-            <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">
-              <span class="link-title">Bilibili</span>
-              <small>视频动态与长片投稿 →</small>
-            </a>
-            <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">
-              <span class="link-title">YouTube</span>
-              <small>频道合集与日常记录 →</small>
-            </a>
-            <a href="https://discord.gg/d6mM3H3jTJ" target="_blank" rel="noopener noreferrer">
-              <span class="link-title">Discord</span>
-              <small>聊天、语音与交流社区 →</small>
-            </a>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container">
-        <h2>关于我</h2>
-        <p class="section-intro">
-          保持好奇心，把零散的想法变成看得见、玩得起来的作品。欢迎随时通过上方社交按钮或右侧快捷入口找到我。
+        <p class="eyebrow">PERSONAL HOMEPAGE</p>
+        <h1>你好，我是 <span>学神小能</span></h1>
+        <p class="lead">
+          这里记录我的创作、折腾与日常分享。喜欢做有趣的小工具、写代码、剪辑视频，也喜欢在社区里和大家交流。
         </p>
-      </div>
-    </section>
-
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <h2>作品与日常</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>独立开发与小工具</h3>
-            <p>动手做游戏、实用脚本与网页小项目，享受从零搭出原型到打磨细节的过程。</p>
-          </article>
-          <article class="card">
-            <h3>音视频与剪辑折腾</h3>
-            <p>记录创作过程、教程分享与趣味剪辑，主要发布在 Bilibili 与 YouTube。</p>
-          </article>
-          <article class="card">
-            <h3>社区与闲聊空间</h3>
-            <p>Discord 社区是平时交流想法、分享灵感和一起玩耍的基地，欢迎加入。</p>
-          </article>
+        <div class="cta-row">
+          <a class="primary-btn" href="/community">加入 Discord 社区</a>
+          <a class="secondary-btn" href="/videos">看看代表作视频</a>
         </div>
       </div>
-    </section>
-  </div>
+
+      <aside class="quick-card" aria-label="快速跳转卡片">
+        <h2>找到我</h2>
+        <p class="card-desc">点击下方按钮直接前往对应平台主页：</p>
+        <div class="quick-links">
+          <a href="https://github.com/xiaoneng233" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">GitHub</span>
+            <small>开源项目与代码仓库 →</small>
+          </a>
+          <a href="https://space.bilibili.com/1996138719" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">Bilibili</span>
+            <small>视频动态与长片投稿 →</small>
+          </a>
+          <a href="https://www.youtube.com/@xiaoneng233" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">YouTube</span>
+            <small>频道合集与日常记录 →</small>
+          </a>
+          <a href="https://discord.gg/d6mM3H3jTJ" target="_blank" rel="noopener noreferrer">
+            <span class="link-title">Discord</span>
+            <small>聊天、语音与交流社区 →</small>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2>关于我</h2>
+      <p class="section-intro">
+        保持好奇心，把零散的想法变成看得见、玩得起来的作品。欢迎随时通过上方社交按钮或右侧快捷入口找到我。
+      </p>
+    </div>
+  </section>
+
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <h2>作品与日常</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>独立开发与小工具</h3>
+          <p>动手做游戏、实用脚本与网页小项目，享受从零搭出原型到打磨细节的过程。</p>
+        </article>
+        <article class="card">
+          <h3>音视频与剪辑折腾</h3>
+          <p>记录创作过程、教程分享与趣味剪辑，主要发布在 Bilibili 与 YouTube。</p>
+        </article>
+        <article class="card">
+          <h3>社区与闲聊空间</h3>
+          <p>Discord 社区是平时交流想法、分享灵感和一起玩耍的基地，欢迎加入。</p>
+        </article>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
