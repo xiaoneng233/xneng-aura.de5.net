@@ -13,54 +13,54 @@ export const VIDEOS: VideoItem[] = [
     platform: "bilibili",
     size: "lg",
     badge: "Bilibili",
-    title: "代表作视频标题一",
-    description: "一句话介绍这期视频的核心看点、制作背景或亮点内容。",
+    title: "PLUM MEGAMIX 3",
+    description: "我做的谱子，欢迎来玩！",
     cta: "前往 B 站观看 →",
-    url: "https://www.bilibili.com/video/你的BV号1"
+    url: "https://www.bilibili.com/video/BV1XUsH6jENB"
   },
   {
     platform: "youtube",
     size: "lg",
     badge: "YouTube",
-    title: "Featured Video Title #2",
-    description: "这里写 YouTube 代表作的简介、剪辑思路或演示内容。",
+    title: "Windflower 严判高准击破！",
+    description: "by Team Olline；美炸了，音乐也很棒！",
     cta: "在 YouTube 观看 →",
-    url: "https://www.youtube.com/watch?v=你的视频ID1"
+    url: "https://www.youtube.com/watch?v=wfqnAH5YJ98"
   },
   {
     platform: "bilibili",
     size: "md",
     badge: "Bilibili",
-    title: "趣味折腾 / 实况精选",
-    description: "记录一次有意思的尝试或高能瞬间，欢迎弹幕互动。",
+    title: "Onus Regulus 完美无瑕！",
+    description: "在 Discord 开直播的时候无瑕了，且 Ghostify 在场！",
     cta: "点击播放 →",
-    url: "https://www.bilibili.com/video/你的BV号2"
+    url: "https://www.bilibili.com/video/BV1wQuU6NEH5"
   },
   {
     platform: "youtube",
     size: "md",
     badge: "YouTube",
-    title: "Showcase & Highlights",
-    description: "精选合集或海外频道同步发布的热门视频片段。",
+    title: "Ethereal Momentum 完美无瑕！",
+    description: "U4 完美无瑕！我的个人里程碑！",
     cta: "Watch Now →",
-    url: "https://www.youtube.com/watch?v=你的视频ID2"
+    url: "https://www.youtube.com/watch?v=LBgyFFEFTcA"
   },
   {
     platform: "bilibili",
     size: "sm",
     badge: "Bilibili",
-    title: "短片 / 小彩蛋投稿",
-    description: "轻松简短的日常整活或技术小演示。",
+    title: "新宇宙魔改谱面 T5-X 完美无瑕！",
+    description: "作者真是个人才，我服了。",
     cta: "去看看 →",
-    url: "https://www.bilibili.com/video/你的BV号3"
+    url: "https://www.bilibili.com/video/BV1Cn8E6iETK"
   },
   {
     platform: "youtube",
     size: "sm",
     badge: "YouTube",
-    title: "Mini Clip / Devlog",
-    description: "开发日常随手记或短小精悍的演示视频。",
+    title: "THE STAR SYSTEM'S CALLING 严判击破！",
+    description: "谱子帅飞了！",
     cta: "Open →",
-    url: "https://www.youtube.com/watch?v=你的视频ID3"
+    url: "https://www.youtube.com/watch?v=0j6IDll9IGI"
   }
 ];
