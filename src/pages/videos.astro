@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { videos } from '../data/videos';
+---
+
+<BaseLayout
+  title="代表作视频 — 学神小能"
+  description="学神小能的代表作视频合集，收录 Bilibili 与 YouTube 精选投稿。"
+>
+  <section class="videos-hero">
+    <div class="container">
+      <p class="eyebrow">FEATURED VIDEOS</p>
+      <h1>我的 <span>代表作视频</span></h1>
+      <p class="lead">
+        这里收录了我在 Bilibili 与 YouTube 上最满意的一些作品，点击任意气泡即可直达播放页面。
+      </p>
+
+      <div class="filter-bar" role="tablist" aria-label="按平台筛选视频">
+        <button type="button" class="filter-btn active" data-filter="all">全部作品</button>
+        <button type="button" class="filter-btn" data-filter="bilibili">Bilibili</button>
+        <button type="button" class="filter-btn" data-filter="youtube">YouTube</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bubble-section">
+    <div class="container">
+      <div class="bubble-field" id="bubbleField">
+        {videos.map((video) => (
+          <a
+            class={`video-bubble size-${video.size}`}
+            data-platform={video.platform}
+            href={video.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="bubble-inner">
+              <span class={`bubble-badge ${video.platform === 'bilibili' ? 'bili' : 'yt'}`}>
+                {video.platform === 'bilibili' ? 'Bilibili' : 'YouTube'}
+              </span>
+              <h3>{video.title}</h3>
+              <p>{video.description}</p>
+              <span class="bubble-cta">{video.cta}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function initVideoFilters() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const bubbles = document.querySelectorAll('.video-bubble');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const target = btn.getAttribute('data-filter');
+          bubbles.forEach((bubble) => {
+            const platform = bubble.getAttribute('data-platform');
+            bubble.classList.toggle('is-hidden', target !== 'all' && platform !== target);
+          });
+        });
+      });
+    }
+
+    document.addEventListener('astro:page-load', initVideoFilters);
+  </script>
+</BaseLayout>

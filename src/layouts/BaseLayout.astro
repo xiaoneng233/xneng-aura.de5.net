@@ -1,0 +1,132 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf7f2" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/avatar.png" type="image/png" />
+  <ClientRouter />
+  <script is:inline>
+    function applySavedThemeToDoc(doc) {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+        doc.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = doc.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", theme === "dark" ? "#121417" : "#faf7f2");
+        }
+      } catch (e) {}
+    }
+
+    applySavedThemeToDoc(document);
+
+    document.addEventListener("astro:before-swap", function (ev) {
+      applySavedThemeToDoc(ev.newDocument);
+    });
+  </script>
+</head>
+<body>
+  <Header />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+
+  <script>
+    function syncActiveNav() {
+      const path = window.location.pathname;
+      const isVideos = path.startsWith('/videos');
+      const isCommunity = path.startsWith('/community');
+      const isHome = !isVideos && !isCommunity;
+
+      document.querySelectorAll('#navLinks a').forEach((a) => {
+        const href = a.getAttribute('href');
+        const active =
+          (href === '/' && isHome) ||
+          (href === '/videos/' && isVideos) ||
+          (href === '/community/' && isCommunity);
+        a.classList.toggle('active-nav', active);
+      });
+    }
+
+    function syncThemeButton() {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+      if (themeToggle) {
+        themeToggle.textContent = current === 'dark' ? '浅色模式' : '深色模式';
+      }
+      if (metaTheme) {
+        metaTheme.setAttribute('content', current === 'dark' ? '#121417' : '#faf7f2');
+      }
+    }
+
+    function setupChrome() {
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const socialGroup = document.getElementById('socialGroup');
+
+      function closeMenu() {
+        navLinks?.classList.remove('open');
+        socialGroup?.classList.remove('open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+      }
+
+      closeMenu();
+      syncThemeButton();
+      syncActiveNav();
+
+      if (themeToggle && !themeToggle.dataset.bound) {
+        themeToggle.dataset.bound = 'true';
+        themeToggle.addEventListener('click', () => {
+          const active = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = active === 'dark' ? 'light' : 'dark';
+          htmlEl.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          syncThemeButton();
+        });
+      }
+
+      if (menuToggle && !menuToggle.dataset.bound) {
+        menuToggle.dataset.bound = 'true';
+        menuToggle.addEventListener('click', () => {
+          const nextOpen = !navLinks?.classList.contains('open');
+          navLinks?.classList.toggle('open', nextOpen);
+          socialGroup?.classList.toggle('open', nextOpen);
+          menuToggle.setAttribute('aria-expanded', String(nextOpen));
+        });
+
+        document.querySelectorAll('.site-header a').forEach((link) => {
+          link.addEventListener('click', closeMenu);
+        });
+      }
+    }
+
+    document.addEventListener('astro:page-load', setupChrome);
+  </script>
+</body>
+</html>
